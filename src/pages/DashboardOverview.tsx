@@ -16,7 +16,7 @@ import {
   IconAlertCircle, IconTool, IconRefresh, IconCheck,
   IconPlus, IconPencil, IconTrash, IconToggleLeft, IconToggleRight,
   IconChartBar, IconMessage, IconQuestionMark, IconUsers,
-  IconPlayerPlay, IconPlayerStop, IconEye, IconX,
+  IconPlayerPlay, IconEye, IconX,
 } from '@tabler/icons-react';
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell,
@@ -51,7 +51,6 @@ export default function DashboardOverview() {
 
   // Derived data
   const aktiveFragen = useMemo(() => fragen.filter(f => f.fields.aktiv), [fragen]);
-  const inaktiveFragen = useMemo(() => fragen.filter(f => !f.fields.aktiv), [fragen]);
 
   const antwortenFuerFrage = useMemo(() => {
     if (!selectedFrage) return [];
@@ -242,46 +241,16 @@ export default function DashboardOverview() {
             </div>
           )}
 
-          {/* Inactive questions */}
-          <div className="rounded-2xl border border-border bg-card overflow-hidden">
-            <div className="px-4 py-3 border-b border-border bg-muted/40 flex items-center gap-2">
-              <IconPlayerStop size={14} className="text-muted-foreground shrink-0" />
-              <span className="text-sm font-semibold text-muted-foreground">Inaktive Fragen</span>
-              <Badge variant="secondary" className="ml-auto text-xs">{inaktiveFragen.length}</Badge>
+          {/* Empty state when no questions at all */}
+          {fragen.length === 0 && (
+            <div className="rounded-2xl border border-border bg-card px-4 py-12 flex flex-col items-center gap-3 text-center">
+              <IconQuestionMark size={40} className="text-muted-foreground" stroke={1.5} />
+              <p className="text-sm text-muted-foreground">Noch keine Fragen vorhanden.<br />Erstelle die erste Frage!</p>
+              <Button variant="outline" size="sm" onClick={() => { setEditFrage(null); setFrageDialogOpen(true); }}>
+                <IconPlus size={14} className="mr-1" /> Frage erstellen
+              </Button>
             </div>
-            {inaktiveFragen.length === 0 ? (
-              <div className="px-4 py-8 text-center text-sm text-muted-foreground">
-                Keine inaktiven Fragen
-              </div>
-            ) : (
-              <div className="divide-y divide-border">
-                {inaktiveFragen.map(frage => (
-                  <FrageZeile
-                    key={frage.record_id}
-                    frage={frage}
-                    isSelected={selectedFrage?.record_id === frage.record_id}
-                    antwortenCount={antworten.filter(a => extractRecordId(a.fields.frage) === frage.record_id).length}
-                    frageTypLabel={frageTypLabel(frage)}
-                    frageTypBadgeColor={frageTypBadgeColor(frage.fields.fragetyp?.key)}
-                    toggling={togglingId === frage.record_id}
-                    onSelect={() => setSelectedFrage(frage.record_id === selectedFrage?.record_id ? null : frage)}
-                    onToggle={() => handleToggleAktiv(frage)}
-                    onEdit={() => { setEditFrage(frage); setFrageDialogOpen(true); }}
-                    onDelete={() => setDeleteFrage(frage)}
-                  />
-                ))}
-              </div>
-            )}
-            {fragen.length === 0 && (
-              <div className="px-4 py-12 flex flex-col items-center gap-3 text-center">
-                <IconQuestionMark size={40} className="text-muted-foreground" stroke={1.5} />
-                <p className="text-sm text-muted-foreground">Noch keine Fragen vorhanden.<br />Erstelle die erste Frage!</p>
-                <Button variant="outline" size="sm" onClick={() => { setEditFrage(null); setFrageDialogOpen(true); }}>
-                  <IconPlus size={14} className="mr-1" /> Frage erstellen
-                </Button>
-              </div>
-            )}
-          </div>
+          )}
         </div>
 
         {/* Right: Results panel */}
