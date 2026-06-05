@@ -1,0 +1,21 @@
+{
+  "entities": {
+    "Fragen": {
+      "placeholders_set": 5,
+      "defaults_keys": [
+        "fragetyp",
+        "aktiv"
+      ],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten-Entity für Abstimmungsfragen. Keine Number-Felder, keine applookup mit Preis-Target, keine Datums-Spannen. Defaults nur für Aktivierung (typischerweise true) und Fragetyp-Default (Single-Choice)."
+    },
+    "Antworten": {
+      "placeholders_set": 4,
+      "defaults_keys": [
+        "eingabe_zeitpunkt"
+      ],
+      "computed_keys": [],
+      "reason": "Antwortenerfassungs-Entity. Keine Number-Felder, keine Aggregationen, kein Preis-Lookup. Einziger Default: Eingabezeitpunkt = heute mit Uhrzeit (aktueller Erfassungsmoment). Applookup und Multilookup ohne numerisches Preis-Target."
+    }
+  }
+}

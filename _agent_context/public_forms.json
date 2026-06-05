@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "forms": [
+    {
+      "entity": "fragen",
+      "app_id": "6a22968f046af89782c2a94a",
+      "path": "/rest/apps/6a22968f046af89782c2a94a/records",
+      "allowed_fields": [
+        "titel",
+        "fragetyp",
+        "session",
+        "aktiv",
+        "option_text"
+      ],
+      "pow": true,
+      "pow_difficulty": 50000,
+      "title": "Fragen — Formular"
+    },
+    {
+      "entity": "antworten",
+      "app_id": "6a2296af607cc9f81bc5785d",
+      "path": "/rest/apps/6a2296af607cc9f81bc5785d/records",
+      "allowed_fields": [
+        "auswahl",
+        "freitext",
+        "eingabe_zeitpunkt"
+      ],
+      "pow": true,
+      "pow_difficulty": 50000,
+      "title": "Antworten — Formular"
+    }
+  ]
+}

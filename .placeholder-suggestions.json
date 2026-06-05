@@ -1,0 +1,15 @@
+{
+  "FragenDialog.tsx": {
+    "titel": "z. B. Lieblingskuchen?",
+    "fragetyp": "Fragetyp wählen",
+    "session": "z. B. Betriebsfeier 2026",
+    "aktiv": "Checkbox für Aktivierung",
+    "option_text": "z. B. Vanille, Schokolade, Erdbeere"
+  },
+  "AntwortenDialog.tsx": {
+    "frage": "Welche Frage?",
+    "auswahl": "Antwortoption(en) wählen",
+    "freitext": "Freitextantwort, Begründung, Notizen...",
+    "eingabe_zeitpunkt": "Jetzt oder Zeitpunkt wählen"
+  }
+}

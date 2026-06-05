@@ -1,0 +1,4 @@
+- Fragen (fragen): titel[string/text], fragetyp[lookup/radio], session[string/text], aktiv[bool], option_text[string/text]
+- Antworten (antworten): frage[applookup/select], auswahl[multipleapplookup/select], freitext[string/textarea], eingabe_zeitpunkt[date/datetimeminute]
+  → frage links to app_id 6a22968f046af89782c2a94a
+  → auswahl links to app_id 6a22968f046af89782c2a94a
